@@ -1,0 +1,8 @@
+
+Flask
+gunicorn
+flask-cors
+pymongo
+python-dotenv
+requests
+dnspython
