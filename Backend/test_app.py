@@ -16,6 +16,24 @@ class GenerateAudioGuideTests(unittest.TestCase):
             "locale": "en-US",
         }
 
+    def test_homepage_serves_frontend(self):
+        response = self.client.get("/")
+
+        try:
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(b"<title>Travel Guide</title>", response.data)
+        finally:
+            response.close()
+
+    def test_frontend_script_is_served(self):
+        response = self.client.get("/index.js")
+
+        try:
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(b"127.0.0.1:5001", response.data)
+        finally:
+            response.close()
+
     def test_rejects_non_object_json(self):
         response = self.client.post(
             "/generate-audio-guide",

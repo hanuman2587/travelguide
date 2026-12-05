@@ -1,5 +1,6 @@
 import base64
 import os
+from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
@@ -10,7 +11,12 @@ from google.genai.errors import APIError
 
 load_dotenv()
 
-app = Flask(__name__)
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "Frontend"
+app = Flask(
+    __name__,
+    static_folder=str(FRONTEND_DIR),
+    static_url_path="",
+)
 CORS(app)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 MURF_API_KEY = os.getenv("MURF_API_KEY")
@@ -49,6 +55,11 @@ Limit the response to around 400 words.
 Respond ONLY in {language}.
 """
 }
+
+
+@app.route("/")
+def home():
+    return app.send_static_file("index.html")
 
 
 def generate_speech(text, voice_id, locale):
