@@ -2,7 +2,6 @@
 Flask
 gunicorn
 flask-cors
-pymongo
+google-genai
 python-dotenv
 requests
-dnspython
