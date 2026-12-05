@@ -30,7 +30,7 @@ class GenerateAudioGuideTests(unittest.TestCase):
 
         try:
             self.assertEqual(response.status_code, 200)
-            self.assertIn(b"127.0.0.1:5001", response.data)
+            self.assertIn(b'GENERATE_AUDIO_GUIDE_API_URL = "/generate-audio-guide"', response.data)
         finally:
             response.close()
 
