@@ -154,4 +154,4 @@ def generate_audio_guide():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=int(os.getenv("PORT", "5001")))
